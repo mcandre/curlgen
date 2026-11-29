@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <title>curlgen</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Play:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="pastel.css">
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+    <div class="p-2 pt-4">
+        <div class="text-center">
+            <h1><a class="btn btn-lg border-0 btn-outline-primary btn-no-hover" href="./" id="logo">curlgen</a></h1>
+            <p><a href="https://github.com/mcandre/curlgen"><i class="bi bi-github me-2"></i>GitHub</a></p>
+        </div>
+        <div class="mt-4 text-center mx-auto w-50">
+            <div class="text-start">
+                <form id="curl-settings" class="needs-validation" novalidate>
+                    <div class="row mb-3 align-items-center">
+                        <label for="url" class="col-sm-3 col-form-label">URL</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control" id="url" name="url" value="https://test.local/" pattern=".+" required>
+                            <div class="invalid-feedback">URL blank</div>
+                        </div>
+                    </div>
+                    <div class="row mb-3 align-items-center">
+                        <label for="shell" class="col-sm-3 col-form-label">Shell</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control" id="shell" name="shell" value="sh">
+                        </div>
+                    </div>
+                    <div class="row mb-3 align-items-center">
+                        <label for="accepted-protocols" class="col-sm-3 col-form-label">Accepted Protocols</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control" id="accepted-protocols" name="accepted-protocols" value="=https">
+                        </div>
+                    </div>
+                    <div class="row mb-3 align-items-center">
+                        <label for="minimum-tls-version" class="col-sm-3 col-form-label">Minimum TLS Version</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control" id="minimum-tls-version" name="minimum-tls-version" value="1.2">
+                        </div>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="bypass-aliases" name="bypass-aliases">
+                        <label class="form-check-label" for="bypass-aliases">Bypass Aliases</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="silent" name="silent" checked>
+                        <label class="form-check-label" for="silent">Silent</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="show-errors" name="show-errors" checked>
+                        <label class="form-check-label" for="show-errors">Show Errors</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="follow-redirects" name="follow-redirects" checked>
+                        <label class="form-check-label" for="follow-redirects">Follow Redirects</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="report-failures" name="report-failures" checked>
+                        <label class="form-check-label" for="report-failures">Report Failures</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="pipe" name="pipe" checked>
+                        <label class="form-check-label" for="pipe">Pipe</label>
+                    </div>
+                </form>
+                <pre id="command" class="mt-4"></pre>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="clipboard.js"></script>
+    <script src="generate.js"></script>
+</body>
+</html>
