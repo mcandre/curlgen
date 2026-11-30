@@ -1,3 +1,7 @@
+body > div > div > h1:first-child {
+    margin-top: 0;
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: Play, monospace;
     margin-top: 1.5rem;
@@ -77,4 +81,11 @@ h4 tt:has(+ tt) {
 .anime {
     max-height: 200px;
     max-width: 200px;
+}
+
+::placeholder {
+    color: #999;
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 1;
 }

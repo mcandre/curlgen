@@ -13,19 +13,19 @@
     <link rel="stylesheet" href="layout.css">
 </head>
 <body>
-    <div class="p-2 pt-4">
+<div class="p-2 pt-4">
         <div class="text-center">
             <h1><a class="btn btn-lg border-0 btn-outline-primary btn-no-hover" href="./" id="logo">curlgen</a></h1>
             <p><a href="https://github.com/mcandre/curlgen"><i class="bi bi-github me-2"></i>GitHub</a></p>
         </div>
-        <div class="mt-4 text-center mx-auto w-50">
+        <div class="mt-4 text-center mx-auto w-75">
             <div class="text-start">
                 <form id="curl-settings" class="needs-validation" novalidate>
                     <div class="row mb-3 align-items-center">
                         <label for="url" class="col-sm-3 col-form-label">URL</label>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control" id="url" name="url" value="https://test.local/" pattern=".+" required>
-                            <div class="invalid-feedback">URL blank</div>
+                            <input type="text" class="form-control" id="url" name="url" value="https://test.local/install" pattern=".+" required>
+                            <div class="invalid-feedback">invalid file url. must be nonblank, with no trailing slashes</div>
                         </div>
                     </div>
                     <div class="row mb-3 align-items-center">
@@ -44,6 +44,12 @@
                         <label for="minimum-tls-version" class="col-sm-3 col-form-label">Minimum TLS Version</label>
                         <div class="col-sm-6">
                             <input type="text" class="form-control" id="minimum-tls-version" name="minimum-tls-version" value="1.2">
+                        </div>
+                    </div>
+                    <div class="row mb-3 align-items-center">
+                        <label for="file-path" class="col-sm-3 col-form-label">File Path</label>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control" id="file-path" name="file-path" value="" placeholder="/tmp/install">
                         </div>
                     </div>
                     <div class="form-check">

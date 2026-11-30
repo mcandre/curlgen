@@ -2,6 +2,7 @@ function refresh() {
     const settings = {
         acceptedProtocols: document.getElementById('accepted-protocols').value,
         bypassAliases: document.getElementById('bypass-aliases').checked,
+        filePath: document.getElementById('file-path').value,
         followRedirects: document.getElementById('follow-redirects').checked,
         minimumTLSVersion: document.getElementById('minimum-tls-version').value,
         pipe: document.getElementById('pipe').checked,
@@ -17,6 +18,14 @@ function refresh() {
     if (!validate(settings)) {
         pre.textContent = 'echo \'invalid settings\'';
         return;
+    }
+
+    const u = new URL(settings.url);
+    let downloadBasename = u.pathname.split('/').filter(Boolean).pop();
+    let filePath = '';
+
+    if (settings.filePath !== '') {
+        filePath = settings.filePath;
     }
 
     let cmd = '';
@@ -63,9 +72,12 @@ function refresh() {
 
     if (settings.pipe) {
         cmd += ` ${settings.url} | ${settings.shell}`;
+    } else if (filePath == '') {
+        cmd += `O ${settings.url}`;
+        cmd += `\n${settings.shell} ${downloadBasename}`;
     } else {
-        cmd += ` -o install ${settings.url}`;
-        cmd += `\n${settings.shell} install`;
+        cmd += `o ${filePath} ${settings.url}`;
+        cmd += `\n${settings.shell} ${filePath}`;
     }
 
     pre.textContent = cmd;
@@ -76,7 +88,13 @@ function validate(settings) {
     const shell_field = document.getElementById('shell');
     let valid = true;
 
-    if (settings.url === '') {
+    try {
+        const u = new URL(settings.url);
+
+        if (u.pathname.endsWith('/')) {
+            throw new Error('invalid url');
+        }
+    } catch {
         valid = false;
         url_field.classList.add('is-invalid');
     }
