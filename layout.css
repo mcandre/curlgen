@@ -9,9 +9,9 @@
     }
 
     body,
+    .col-form-label
     .form-control,
-    .form-check-label,
-    .col-form-label {
+    .form-check-label {
         font-size: 1.0625rem;
     }
 
