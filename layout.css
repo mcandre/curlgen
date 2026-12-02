@@ -1,13 +1,15 @@
-@media (min-width: 768px) {
-    .label-col {
-        flex: 0 0 13.5rem;
-        width: 13.5rem;
-    }
-}
-
+/* Smartphone */
 @media (max-width: 575.98px) {
     body > div > div.w-75 {
         width: 100% !important;
+    }
+}
+
+/* Tablet, Workstation */
+@media (min-width: 768px) {
+    .label-col {
+        flex: 0 0 13.5rem !important;
+        width: 13.5rem !important;
     }
 }
 
