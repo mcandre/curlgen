@@ -14,77 +14,124 @@
     <link rel="stylesheet" href="pastel.css">
 </head>
 <body>
-    <div class="p-2 pt-4">
-        <div class="text-center">
-            <h1 id="logo"><a class="btn btn-lg border-0 btn-outline-primary btn-no-hover" href="./">curlgen</a></h1>
-            <p><a href="https://github.com/mcandre/curlgen"><i class="bi bi-github me-2"></i>GitHub</a></p>
-        </div>
-        <div class="mt-4 text-center mx-auto w-75">
-            <div class="text-start">
-                <form id="curl-settings" class="needs-validation" novalidate>
-                    <div>
-                        <div class="row mb-3 align-items-center">
-                            <label for="url" class="col-12 col-md-auto col-form-label text-nowrap label-col">URL</label>
-                            <div class="col-12 col-md-6">
-                                <input type="text" class="form-control" id="url" name="url" value="https://test.local/install" pattern=".+" required>
-                                <div class="invalid-feedback">invalid url. required, nonblank, final segment nonblank</div>
-                            </div>
-                        </div>
-                        <div class="row mb-3 align-items-center">
-                            <label for="shell" class="col-12 col-md-auto col-form-label text-nowrap label-col">Shell</label>
-                            <div class="col-12 col-md-6">
-                                <input type="text" class="form-control" id="shell" name="shell" value="sh">
-                            </div>
-                        </div>
-                        <div class="row mb-3 align-items-center">
-                            <label for="accepted-protocols" class="col-12 col-md-auto col-form-label text-nowrap label-col">Accepted Protocols</label>
-                            <div class="col-12 col-md-6">
-                                <input type="text" class="form-control" id="accepted-protocols" name="accepted-protocols" value="=https">
-                            </div>
-                        </div>
-                        <div class="row mb-3 align-items-center">
-                            <label for="minimum-tls-version" class="col-12 col-md-auto col-form-label text-nowrap label-col">Minimum TLS Version</label>
-                            <div class="col-12 col-md-6">
-                                <input type="text" class="form-control" id="minimum-tls-version" name="minimum-tls-version" value="1.2">
-                            </div>
-                        </div>
-                        <div class="row mb-3 align-items-center">
-                            <label for="file-path" class="col-12 col-md-auto col-form-label text-nowrap label-col">File Path</label>
-                            <div class="col-12 col-md-6">
-                                <input type="text" class="form-control" id="file-path" name="file-path" value="" placeholder="/tmp/install">
-                            </div>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="bypass-aliases" name="bypass-aliases">
-                            <label class="form-check-label" for="bypass-aliases">Bypass Aliases</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="silent" name="silent" checked>
-                            <label class="form-check-label" for="silent">Silent</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="show-errors" name="show-errors" checked>
-                            <label class="form-check-label" for="show-errors">Show Errors</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="follow-redirects" name="follow-redirects" checked>
-                            <label class="form-check-label" for="follow-redirects">Follow Redirects</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="report-failures" name="report-failures" checked>
-                            <label class="form-check-label" for="report-failures">Report Failures</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="pipe" name="pipe" checked>
-                            <label class="form-check-label" for="pipe">Pipe</label>
+    <div>
+        <div>
+            <div class="px-4 pt-4 pb-2 mb-2">
+                <div class="text-center">
+                    <h1 id="logo"><a class="btn btn-lg border-0 btn-outline-primary btn-no-hover" href="./">curlgen</a></h1>
+                    <p>
+                        <a href="https://github.com/mcandre/curlgen" class="me-2 text-nowrap"><i class="bi bi-github me-1"></i>GitHub</a>
+                        <a href="https://github.com/sponsors/mcandre" class="me-2 text-nowrap"><i class="bi bi-balloon-heart me-1"></i>Sponsor</a>
+                    </p>
+                </div>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-sm-11 col-md-10 col-lg-9 col-xl-8 mt-2 mb-2">
+                            <form id="curl-settings" class="needs-validation" novalidate>
+                                <div class="table-responsive mb-2">
+                                    <table class="table table-borderless align-middle w-100 mb-0">
+                                        <tbody>
+                                            <tr class="d-block d-md-table-row mb-1 mb-md-0">
+                                                <td class="d-block d-md-table-cell pe-md-4 pb-0 pb-md-2 text-nowrap">
+                                                    <label for="url" class="col-form-label label-col">URL</label>
+                                                </td>
+                                                <td class="d-block d-md-table-cell pb-0 pb-md-2 w-100">
+                                                    <input type="text" class="form-control" id="url" name="url" value="https://test.local/install" pattern=".+" required>
+                                                    <div class="invalid-feedback">invalid url. required, nonblank, final segment nonblank</div>
+                                                </td>
+                                            </tr>
+                                            <tr class="d-block d-md-table-row mb-1 mb-md-0">
+                                                <td class="d-block d-md-table-cell pe-md-4 pb-0 pb-md-2 text-nowrap">
+                                                    <label for="shell" class="col-form-label label-col">Shell</label>
+                                                </td>
+                                                <td class="d-block d-md-table-cell pb-0 pb-md-2 w-100">
+                                                    <input type="text" class="form-control" id="shell" name="shell" value="sh">
+                                                </td>
+                                            </tr>
+                                            <tr class="d-block d-md-table-row mb-1 mb-md-0">
+                                                <td class="d-block d-md-table-cell pe-md-4 pb-0 pb-md-2 text-nowrap">
+                                                    <label for="accepted-protocols" class="col-form-label label-col">Accepted Protocols</label>
+                                                </td>
+                                                <td class="d-block d-md-table-cell pb-0 pb-md-2 w-100">
+                                                    <input type="text" class="form-control" id="accepted-protocols" name="accepted-protocols" value="=https">
+                                                </td>
+                                            </tr>
+                                            <tr class="d-block d-md-table-row mb-1 mb-md-0">
+                                                <td class="d-block d-md-table-cell pe-md-4 pb-0 pb-md-2 text-nowrap">
+                                                    <label for="minimum-tls-version" class="col-form-label label-col">Minimum TLS Version</label>
+                                                </td>
+                                                <td class="d-block d-md-table-cell pb-0 pb-md-2 w-100">
+                                                    <input type="text" class="form-control" id="minimum-tls-version" name="minimum-tls-version" value="1.2">
+                                                </td>
+                                            </tr>
+                                            <tr class="d-block d-md-table-row mb-1 mb-md-0">
+                                                <td class="d-block d-md-table-cell pe-md-4 pb-0 text-nowrap">
+                                                    <label for="file-path" class="col-form-label label-col">File Path</label>
+                                                </td>
+                                                <td class="d-block d-md-table-cell pb-0 pb-md-2 w-100">
+                                                    <input type="text" class="form-control" id="file-path" name="file-path" value="" placeholder="/tmp/install">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="d-block d-md-table-cell pe-md-4 pb-0 text-nowrap">
+                                                    <label class="col-form-label label-col">Feature Toggles</label>
+                                                </td>
+                                                <td class="d-block d-md-table-cell pb-0 w-100">
+                                                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 mb-2">
+                                                        <div class="col">
+                                                            <div class="form-check mb-0">
+                                                                <input class="form-check-input" type="checkbox" id="bypass-aliases" name="bypass-aliases">
+                                                                <label class="form-check-label" for="bypass-aliases">Bypass Aliases</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col">
+                                                            <div class="form-check mb-0">
+                                                                <input class="form-check-input" type="checkbox" id="silent" name="silent" checked>
+                                                                <label class="form-check-label" for="silent">Silent</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col">
+                                                            <div class="form-check mb-0">
+                                                                <input class="form-check-input" type="checkbox" id="show-errors" name="show-errors" checked>
+                                                                <label class="form-check-label" for="show-errors">Show Errors</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col">
+                                                            <div class="form-check mb-0">
+                                                                <input class="form-check-input" type="checkbox" id="follow-redirects" name="follow-redirects" checked>
+                                                                <label class="form-check-label" for="follow-redirects">Follow Redirects</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col">
+                                                            <div class="form-check mb-0">
+                                                                <input class="form-check-input" type="checkbox" id="report-failures" name="report-failures" checked>
+                                                                <label class="form-check-label" for="report-failures">Report Failures</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col">
+                                                            <div class="form-check mb-0">
+                                                                <input class="form-check-input" type="checkbox" id="pipe" name="pipe" checked>
+                                                                <label class="form-check-label" for="pipe">Pipe</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <hr/>
+                                <div>
+                                    <label for="command" class="label">Command</label>
+                                    <pre id="command" class="mt-2"></pre>
+                                </div>
+                            </form>
+                            <footer class="p-3 text-center">
+                                <span><em>Copyright (c) 2023, Andrew Pennebaker. All rights reserved. 🍑 End transmission.</em></span>
+                            </footer>
                         </div>
                     </div>
-                    <hr/>
-                    <div>
-                        <label for="command" class="label">Command</label>
-                        <pre id="command" class="mt-2"></pre>
-                    </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
